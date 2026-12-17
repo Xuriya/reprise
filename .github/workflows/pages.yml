@@ -32,14 +32,14 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
         id: pages
       - name: Update Rapid games
         id: update
         env:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
         run: node update.mjs
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: steps.update.outputs.publish == 'true'
         with:
           path: _site
@@ -56,5 +56,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment
